@@ -1,3 +1,6 @@
+// Somativa 2 Estrutura de Dados
+// Alice Fernanda Soldi Nardelli
+
 package sistema.recomendacao;
 
 import java.util.Arrays;
@@ -9,20 +12,20 @@ public class Main {
     public static void main(String[] args) {
 
         // CRIAÇÃO DOS LIVROS
-        Livro hobbit         = new Livro("O Hobbit",                    "J.R.R. Tolkien",         "Fantasia",      1937);
-        Livro senhorAneis    = new Livro("O Senhor dos Anéis",          "J.R.R. Tolkien",         "Fantasia",      1954);
-        Livro silmarillion   = new Livro("O Silmarillion",              "J.R.R. Tolkien",         "Fantasia",      1977);
-        Livro narnia         = new Livro("As Crônicas de Nárnia",       "C.S. Lewis",             "Fantasia",      1950);
-        Livro fundacao       = new Livro("Fundação",                    "Isaac Asimov",           "Ficção Cient.", 1951);
-        Livro dunas          = new Livro("Duna",                        "Frank Herbert",          "Ficção Cient.", 1965);
-        Livro neuromancer    = new Livro("Neuromancer",                 "William Gibson",         "Ficção Cient.", 1984);
-        Livro jogoDaRainha   = new Livro("O Jogo da Rainha",            "Colleen Oakes",          "Fantasia",      2015);
-        Livro crime          = new Livro("Crime e Castigo",             "Fiódor Dostoiévski",     "Romance",       1866);
-        Livro orgulho        = new Livro("Orgulho e Preconceito",       "Jane Austen",            "Romance",       1813);
-        Livro cemAnos        = new Livro("Cem Anos de Solidão",         "Gabriel García Márquez", "Romance",       1967);
-        Livro mestre         = new Livro("O Mestre e Margarida",        "Mikhail Bulgakov",       "Romance",       1967);
-        Livro oAlquimista    = new Livro("O Alquimista",                "Paulo Coelho",           "Romance",       1988);
-        Livro brave          = new Livro("Admirável Mundo Novo",        "Aldous Huxley",          "Ficção Cient.", 1932);
+        Livro hobbit = new Livro("O Hobbit", "J.R.R. Tolkien", "Fantasia", 1937);
+        Livro senhorAneis = new Livro("O Senhor dos Anéis", "J.R.R. Tolkien", "Fantasia", 1954);
+        Livro silmarillion = new Livro("O Silmarillion", "J.R.R. Tolkien", "Fantasia", 1977);
+        Livro narnia = new Livro("As Crônicas de Nárnia", "C.S. Lewis", "Fantasia", 1950);
+        Livro fundacao = new Livro("Fundação", "Isaac Asimov", "Ficção Cient.", 1951);
+        Livro dunas = new Livro("Duna", "Frank Herbert", "Ficção Cient.", 1965);
+        Livro neuromancer = new Livro("Neuromancer", "William Gibson", "Ficção Cient.", 1984);
+        Livro jogoDaRainha = new Livro("O Jogo da Rainha", "Colleen Oakes", "Fantasia", 2015);
+        Livro crime = new Livro("Crime e Castigo", "Fiódor Dostoiévski", "Romance", 1866);
+        Livro orgulho = new Livro("Orgulho e Preconceito", "Jane Austen", "Romance", 1813);
+        Livro cemAnos = new Livro("Cem Anos de Solidão", "Gabriel García Márquez", "Romance", 1967);
+        Livro mestre = new Livro("O Mestre e Margarida", "Mikhail Bulgakov", "Romance", 1967);
+        Livro oAlquimista = new Livro("O Alquimista", "Paulo Coelho", "Romance", 1988);
+        Livro brave = new Livro("Admirável Mundo Novo", "Aldous Huxley", "Ficção Cient.", 1932);
 
         // CRIAÇÃO DO GRAFO
         GrafoLivros grafo = new GrafoLivros();
@@ -39,38 +42,38 @@ public class Main {
         //    Regra: cada livro tem pelo menos 2 recomendações
 
         // Fantasia — Tolkien e conexões
-        grafo.adicionarRelacao(hobbit,      senhorAneis);
-        grafo.adicionarRelacao(hobbit,      silmarillion);
-        grafo.adicionarRelacao(hobbit,      narnia);
+        grafo.adicionarRelacao(hobbit, senhorAneis);
+        grafo.adicionarRelacao(hobbit, silmarillion);
+        grafo.adicionarRelacao(hobbit, narnia);
         grafo.adicionarRelacao(senhorAneis, silmarillion);
         grafo.adicionarRelacao(senhorAneis, narnia);
         grafo.adicionarRelacao(silmarillion, jogoDaRainha);
-        grafo.adicionarRelacao(narnia,       jogoDaRainha);
+        grafo.adicionarRelacao(narnia, jogoDaRainha);
 
         // Ficção científica
-        grafo.adicionarRelacao(fundacao,    dunas);
-        grafo.adicionarRelacao(fundacao,    brave);
-        grafo.adicionarRelacao(dunas,       neuromancer);
+        grafo.adicionarRelacao(fundacao, dunas);
+        grafo.adicionarRelacao(fundacao, brave);
+        grafo.adicionarRelacao(dunas, neuromancer);
         grafo.adicionarRelacao(neuromancer, brave);
-        grafo.adicionarRelacao(brave,       dunas);
+        grafo.adicionarRelacao(brave, dunas);
 
         // Romance clássico e moderno
-        grafo.adicionarRelacao(crime,       mestre);
-        grafo.adicionarRelacao(crime,       cemAnos);
-        grafo.adicionarRelacao(orgulho,     cemAnos);
-        grafo.adicionarRelacao(orgulho,     oAlquimista);
-        grafo.adicionarRelacao(cemAnos,     mestre);
-        grafo.adicionarRelacao(cemAnos,     oAlquimista);
-        grafo.adicionarRelacao(mestre,      oAlquimista);
+        grafo.adicionarRelacao(crime, mestre);
+        grafo.adicionarRelacao(crime, cemAnos);
+        grafo.adicionarRelacao(orgulho, cemAnos);
+        grafo.adicionarRelacao(orgulho, oAlquimista);
+        grafo.adicionarRelacao(cemAnos, mestre);
+        grafo.adicionarRelacao(cemAnos, oAlquimista);
+        grafo.adicionarRelacao(mestre, oAlquimista);
 
         // Pontes entre gêneros (fantasia ↔ romance / ficção ↔ romance)
-        grafo.adicionarRelacao(narnia,    oAlquimista);   // jornada espiritual
-        grafo.adicionarRelacao(fundacao,  crime);         // questões filosóficas
+        grafo.adicionarRelacao(narnia, oAlquimista);   // jornada espiritual
+        grafo.adicionarRelacao(fundacao, crime);         // questões filosóficas
 
         // EXIBIÇÃO DO GRAFO
         grafo.exibirGrafo();
 
-        // SISTEMA DE RECOMENDAÇÃO — 3 cenários de uso
+        // SISTEMA DE RECOMENDAÇÃO
         SistemaRecomendacao sistema = new SistemaRecomendacao(grafo);
 
         System.out.println("\n╔══════════════════════════════════════════════════════════╗");
@@ -113,7 +116,7 @@ public class Main {
         SistemaRecomendacao.exibirRecomendacoes(
                 "Outros livros do gênero Fantasia", recC2);
 
-        // VERIFICAÇÕES PONTUAIS
+        // VERIFICAÇÕES
         System.out.println("\n  ┌─ Verificações no grafo");
         System.out.printf("  │  Hobbit → Senhor dos Anéis ? %b%n",
                 grafo.existeRelacao(hobbit, senhorAneis));
@@ -126,5 +129,20 @@ public class Main {
         System.out.println("  └─────────────────────────────────────────────────────");
 
         System.out.println("\n  Demonstração concluída com sucesso!");
+
+        // SISTEMA DE RECOMENDAÇÃO
+        System.out.println("\n╔══════════════════════════════════════════════════════════╗");
+        System.out.println("║       RECOMENDAÇÕES COM ALGORITMO DE DIJKSTRA            ║");
+        System.out.println("╚══════════════════════════════════════════════════════════╝");
+        System.out.println("  Quanto menor a distância entre dois livros no grafo,");
+        System.out.println("  maior a afinidade e a chance de ser uma boa recomendação.");
+
+        sistema.exibirRecomendacoesDijkstra(hobbit, 8);
+        sistema.exibirRecomendacoesDijkstra(fundacao, 8);
+        sistema.exibirRecomendacoesDijkstra(crime, 8);
+
+        List<Livro> recDijkstraDuna = sistema.recomendarPorDijkstra(dunas, 5);
+        SistemaRecomendacao.exibirRecomendacoes(
+                "Top 5 recomendações por Dijkstra a partir de \"Duna\"", recDijkstraDuna);
     }
 }

@@ -1,3 +1,6 @@
+// Somativa 2 Estrutura de Dados
+// Alice Fernanda Soldi Nardelli
+
 package sistema.recomendacao;
 
 import java.util.*;
@@ -74,8 +77,35 @@ public class GrafoLivros {
         }
         return soma / 2;
     }
+    // Retorna o mapa de adjacências
+    public HashMap<Livro, Set<Livro>> getAdjacencias() {
+        return adjacencias;
+    }
 
-    // Busca em Largura (BFS) — usada pelo sistema de recomendação
+    // Algoritmo de Dijkstra
+// Retorna um mapa com a distância mínima de origem
+    public static Map<Livro, Integer> djikstraSimples(HashMap<Livro, Set<Livro>> grafo, Livro origem) {
+        Map<Livro, Integer> distancias = new HashMap<>();
+        Queue<Livro> fila = new LinkedList<>();
+
+        distancias.put(origem, 0); // como não temos pesos entre os nós, o peso padrão é 0
+        fila.add(origem);
+
+        while (!fila.isEmpty()) {
+            Livro atual = fila.poll();
+            int distanciaAtual = distancias.get(atual);
+
+            for (Livro vizinho : grafo.getOrDefault(atual, new HashSet<>())) {
+                if (!distancias.containsKey(vizinho)) {
+                    distancias.put(vizinho, distanciaAtual + 1);
+                    fila.add(vizinho);
+                }
+            }
+        }
+        return distancias;
+    }
+
+    // Busca Largura usada pelo sistema de recomendação
     // Busca livros relacionados a partir de um livro de origem, pulando os que já foram lidos.
     public List<Livro> bfs(Livro origem, int profundidadeMaxima, Set<Livro> jaLidos) {
         List<Livro> resultado = new ArrayList<>();

@@ -13,3 +13,7 @@ java sistema.recomendacao.Main
 ## Atividade Somativa 1
 
 Grafo com lista de adjacência (`HashMap<Livro, Set<Livro>>`) e operações de inclusão e remoção de livros e relações. As recomendações usam busca em largura (BFS) com profundidade máxima, ignorando livros já lidos, e também filtram por gênero ou partem de um livro específico.
+
+## Atividade Somativa 2
+
+Nova estratégia de recomendação com o algoritmo de Dijkstra, que ordena os livros pela distância no grafo a partir de um livro de origem, mostrando primeiro os mais próximos.

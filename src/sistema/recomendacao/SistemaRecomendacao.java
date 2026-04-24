@@ -1,3 +1,6 @@
+// Somativa 2 Estrutura de Dados
+// Alice Fernanda Soldi Nardelli
+
 package sistema.recomendacao;
 
 import java.util.*;
@@ -70,12 +73,53 @@ public class SistemaRecomendacao {
         return resultado;
     }
 
-    // Estratégia 3 — Por livro específico (vizinhos diretos)
+    // Estratégia 3 — Por livro específico
     // Retorna os livros diretamente ligados a um livro específico no grafo.     * Retorna as recomendações diretas de um livro específico.
     public List<Livro> recomendarPorLivro(Livro livro, int limite) {
         List<Livro> vizinhos = new ArrayList<>(grafo.getVizinhos(livro));
         vizinhos.sort(Comparator.comparing(Livro::getTitulo));
         return vizinhos.subList(0, Math.min(limite, vizinhos.size()));
+    }
+    // Estratégia 4 — Por Dijkstra
+    public List<Livro> recomendarPorDijkstra(Livro origem, int limite) {
+        Map<Livro, Integer> distancias =
+                GrafoLivros.djikstraSimples(grafo.getAdjacencias(), origem);
+
+        List<Map.Entry<Livro, Integer>> entradas = new ArrayList<>(distancias.entrySet());
+        entradas.removeIf(e -> e.getKey().equals(origem));
+        entradas.sort(Map.Entry.comparingByValue());
+
+        List<Livro> resultado = new ArrayList<>();
+        for (Map.Entry<Livro, Integer> entrada : entradas) {
+            if (resultado.size() >= limite) break;
+            resultado.add(entrada.getKey());
+        }
+        return resultado;
+    }
+
+    // Exibe a distância de cada livro recomendado
+    public void exibirRecomendacoesDijkstra(Livro origem, int limite) {
+        Map<Livro, Integer> distancias =
+                GrafoLivros.djikstraSimples(grafo.getAdjacencias(), origem);
+
+        List<Map.Entry<Livro, Integer>> entradas = new ArrayList<>(distancias.entrySet());
+        entradas.removeIf(e -> e.getKey().equals(origem));
+        entradas.sort(Map.Entry.comparingByValue());
+
+        System.out.println("\n  ┌─ Recomendações por Dijkstra — origem: \"" + origem.getTitulo() + "\"");
+        System.out.println("  │  (menor distância = maior afinidade)");
+        if (entradas.isEmpty()) {
+            System.out.println("  │  (Nenhum livro alcançável a partir desta origem)");
+        } else {
+            int exibidos = 0;
+            for (Map.Entry<Livro, Integer> entrada : entradas) {
+                if (exibidos >= limite) break;
+                System.out.printf("  │  distância %d → %s%n",
+                        entrada.getValue(), entrada.getKey());
+                exibidos++;
+            }
+        }
+        System.out.println("  └─────────────────────────────────────────────────────");
     }
 
     // Utilitário de exibição

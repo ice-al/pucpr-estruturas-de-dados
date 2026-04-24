@@ -1,3 +1,6 @@
+// Somativa 2 Estrutura de Dados
+// Alice Fernanda Soldi Nardelli
+
 package sistema.recomendacao;
 
 import java.util.Objects;
